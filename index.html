@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="hero">
+        <p class="tag">Week 2 micro app</p>
+        <h1>Lab Helper</h1>
+        <p class="sub">
+          Quick conversions and a dilution calculator.
+        </p>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="convert">Converter</button>
+        <button class="tab" data-tab="dilute">Dilution</button>
+      </nav>
+
+      <section class="panel show" id="convert">
+        <div class="card">
+          <h2>Converter</h2>
+
+          <label class="label" for="value">Enter value</label>
+          <input id="value" class="input" type="number" placeholder="e.g. 25" />
+
+          <label class="label" for="type">Conversion</label>
+          <select id="type" class="input">
+            <option value="gToKg">Grams to kilograms</option>
+            <option value="kgToG">Kilograms to grams</option>
+            <option value="mlToL">Ml to liters</option>
+            <option value="lToMl">Liters to ml</option>
+            <option value="cToF">Celsius to fahrenheit</option>
+            <option value="fToC">Fahrenheit to celsius</option>
+          </select>
+
+          <div class="row">
+            <button id="convertBtn" class="btn">Convert</button>
+            <button id="resetBtn" class="btn secondary">Reset</button>
+          </div>
+
+          <p id="result" class="result">Result will show here.</p>
+          <p id="error" class="error"></p>
+
+          <div class="divider"></div>
+
+          <div class="row between">
+            <h3 class="smallTitle">History</h3>
+            <button id="copyHistory" class="linkBtn">Copy history</button>
+          </div>
+          <ul id="history" class="history">
+  <li class="emptyState">No conversions yet</li>
+</ul>
+          <button id="clearHistory" class="btn tertiary">Clear history</button>
+        </div>
+      </section>
+
+      <section class="panel" id="dilute">
+        <div class="card">
+          <h2>Dilution calculator</h2>
+          <p class="subtle">C1 V1 equals C2 V2. Fill any 3 fields.</p>
+
+          <label class="label" for="c1">C1</label>
+          <input id="c1" class="input" type="number" placeholder="e.g. 2" />
+
+          <label class="label" for="v1">V1</label>
+          <input id="v1" class="input" type="number" placeholder="e.g. 10" />
+
+          <label class="label" for="c2">C2</label>
+          <input id="c2" class="input" type="number" placeholder="e.g. 0.5" />
+
+          <label class="label" for="v2">V2</label>
+          <input id="v2" class="input" type="number" placeholder="e.g. 40" />
+
+          <div class="row">
+            <button id="calcDilution" class="btn">Calculate</button>
+            <button id="resetDilution" class="btn secondary">Reset</button>
+          </div>
+
+          <p id="dilutionResult" class="result">Answer will show here.</p>
+          <p id="dilutionError" class="error"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
